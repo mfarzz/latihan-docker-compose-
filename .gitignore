@@ -1,0 +1,7 @@
+.env
+bin/
+obj/
+.vs/
+*.user
+*.suo
+catatan-latihan.md

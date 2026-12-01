@@ -1,0 +1,13 @@
+# File awal latihan. Lengkapi bertahap mengikuti lembar latihan.
+name: docker-lab
+
+services:
+  app:
+    image: docker-lab-app:local
+    build:
+      context: .
+    ports:
+      - "127.0.0.1:8080:8080"
+    environment:
+      ASPNETCORE_ENVIRONMENT: Production
+      App__Message: Latihan Docker Compose pertama

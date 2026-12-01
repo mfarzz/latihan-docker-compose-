@@ -1,0 +1,5 @@
+# Bonus: gabungkan sesudah konfigurasi SQL Server selesai.
+services:
+  sqlserver:
+    ports:
+      - "127.0.0.1:14331:1433"
