@@ -19,7 +19,7 @@ Gunakan password contoh hanya untuk latihan lokal. Jangan membagikan file `.env`
 - Buat service bernama **app**.
 - Gunakan Dockerfile di folder latihan untuk membangun aplikasi.
 - Hubungkan port APP_PORT dari `.env` ke port `8080` di container. Batasi akses host ke `127.0.0.1`.
-- Kirim APP_MESSAGE ke aplikasi melalui environment **App__Message**.
+- Kirim APP_MESSAGE ke aplikasi melalui environment **App_Message**.
 - Build dan jalankan app.
 
 **Berhasil jika:** halaman utama menampilkan pesan dari `.env` dan halaman `/swagger` bisa dibuka. Dengan port contoh, alamatnya `http://localhost:8080/swagger`.
@@ -31,7 +31,7 @@ Gunakan password contoh hanya untuk latihan lokal. Jangan membagikan file `.env`
 - Ambil MSSQL_SA_PASSWORD dari `.env` sebagai password database.
 - Buat named volume **db-data** dan pasang ke `/var/opt/mssql` untuk menyimpan data.
 - Jalankan db dan baca log sampai SQL Server siap menerima koneksi.
-- Pada app, isi **SqlServer__Server** dengan `db,1433` dan **SqlServer__Password** dengan nilai MSSQL_SA_PASSWORD dari `.env`.
+- Pada app, isi **SqlServer_Server** dengan `db,1433` dan **SqlServer_Password** dengan nilai MSSQL_SA_PASSWORD dari `.env`.
 - Terapkan perubahan pada app.
 
 **Berhasil jika:** GET `/ready` di Swagger menampilkan status `ready`.
@@ -40,7 +40,7 @@ Gunakan password contoh hanya untuk latihan lokal. Jangan membagikan file `.env`
 
 - Buat service bernama **smtp** menggunakan image `axllent/mailpit:latest`.
 - Hubungkan MAILPIT_PORT dari `.env` ke port `8025` di container. Batasi akses host ke `127.0.0.1`.
-- Pada app, isi **Smtp__Host** dengan `smtp` dan **Smtp__Port** dengan `1025`.
+- Pada app, isi **Smtp_Host** dengan `smtp` dan **Smtp_Port** dengan `1025`.
 - Jalankan smtp dan terapkan perubahan pada app.
 
 **Berhasil jika:** halaman Mailpit bisa dibuka. Dengan port contoh, alamatnya `http://localhost:8025`.

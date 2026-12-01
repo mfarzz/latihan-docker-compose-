@@ -13,10 +13,10 @@ var app = builder.Build();
 app.UseSwagger();
 app.UseSwaggerUI();
 
-var password = app.Configuration["SqlServer:Password"];
+var password = app.Configuration["SqlServer_Password"];
 var connection = new SqlConnectionStringBuilder
 {
-    DataSource = app.Configuration["SqlServer:Server"] ?? "sqlserver,1433",
+    DataSource = app.Configuration["SqlServer_Server"] ?? "sqlserver,1433",
     InitialCatalog = "DockerLab",
     UserID = "sa",
     Password = password ?? "",
@@ -68,7 +68,7 @@ if (!string.IsNullOrWhiteSpace(password))
 
 app.MapGet("/", () => Results.Ok(new
 {
-    message = app.Configuration["App:Message"] ?? "Halo dari ASP.NET Core!",
+    message = app.Configuration["App_Message"] ?? "Halo dari ASP.NET Core!",
     version = app.Configuration["APP_VERSION"] ?? "dev"
 }));
 
@@ -121,12 +121,12 @@ app.MapPost("/visits", () => WithDatabase(async db =>
 // Mailpit menampung email percobaan agar bisa dibaca melalui browser.
 app.MapPost("/send-test-email", async () =>
 {
-    var host = app.Configuration["Smtp:Host"];
+    var host = app.Configuration["Smtp_Host"];
     if (string.IsNullOrWhiteSpace(host))
         return Results.Problem("Service SMTP belum dihubungkan.", statusCode: 503);
 
     using var client = new System.Net.Mail.SmtpClient(host,
-        app.Configuration.GetValue<int>("Smtp:Port", 1025));
+        app.Configuration.GetValue<int>("Smtp_Port", 1025));
     using var email = new System.Net.Mail.MailMessage(
         "belajar@example.test", "murid@example.test",
         "Tes email Docker Compose", "Halo! App berhasil terhubung ke SMTP.");
