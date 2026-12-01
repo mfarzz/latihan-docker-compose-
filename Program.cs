@@ -1,7 +1,18 @@
 using Microsoft.Data.SqlClient;
 
 var builder = WebApplication.CreateBuilder(args);
+builder.Services.AddEndpointsApiExplorer();
+builder.Services.AddSwaggerGen(options =>
+{
+    options.SwaggerDoc("v1", new() { Title = "Latihan Docker Compose API", Version = "v1" });
+});
+
 var app = builder.Build();
+
+// Swagger selalu aktif agar mudah dicoba pada aplikasi latihan lokal.
+app.UseSwagger();
+app.UseSwaggerUI();
+
 var password = app.Configuration["SqlServer:Password"];
 var connection = new SqlConnectionStringBuilder
 {
@@ -106,5 +117,28 @@ app.MapPost("/visits", () => WithDatabase(async db =>
     var id = (int)(await command.ExecuteScalarAsync())!;
     return Results.Ok(new { id });
 }));
+
+// Mailpit menampung email percobaan agar bisa dibaca melalui browser.
+app.MapPost("/send-test-email", async () =>
+{
+    var host = app.Configuration["Smtp:Host"];
+    if (string.IsNullOrWhiteSpace(host))
+        return Results.Problem("Service SMTP belum dihubungkan.", statusCode: 503);
+
+    using var client = new System.Net.Mail.SmtpClient(host,
+        app.Configuration.GetValue<int>("Smtp:Port", 1025));
+    using var email = new System.Net.Mail.MailMessage(
+        "belajar@example.test", "murid@example.test",
+        "Tes email Docker Compose", "Halo! App berhasil terhubung ke SMTP.");
+    try
+    {
+        await client.SendMailAsync(email);
+        return Results.Ok(new { message = "Email percobaan sudah masuk ke Mailpit." });
+    }
+    catch (System.Net.Mail.SmtpException)
+    {
+        return Results.Problem("SMTP belum tersedia. Periksa service smtp.", statusCode: 503);
+    }
+});
 
 app.Run();
