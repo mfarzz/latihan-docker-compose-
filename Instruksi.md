@@ -154,6 +154,32 @@ docker compose exec backend getent hosts db smtp
 
 Compose menambahkan nama project di depan nama network. Karena itu, network Docker bernama latihan-1_web-net dan latihan-1_data-net.
 
+### Bandingkan Akses Langsung dan Akses Melalui Backend
+
+Frontend menyediakan tombol **Tes langsung ke DB** dan **Tes langsung ke SMTP** pada bagian **Percobaan Network**. Pemeriksa koneksi sudah disediakan di dalam container frontend. Build ulang frontend setelah pembaruan source:
+
+```powershell
+docker compose up -d --build frontend
+```
+
+Lakukan percobaan berikut:
+
+1. Pastikan db sudah sehat atau siap menerima koneksi dan smtp sudah berjalan.
+2. Dengan web-net dan data-net seperti tugas, coba kedua tombol tes langsung. Catat hasilnya.
+3. Coba tombol kunjungan dan kirim email **melalui backend**. Keduanya tetap harus bekerja.
+4. Catat konfigurasi network yang dipakai. Lalu hapus **semua bagian networks pada keempat service dan deklarasi networks di tingkat paling luar** dari compose.yaml. Pertahankan nama project, port, environment, volume, dan pengaturan lainnya.
+5. Jalankan `docker compose up -d`. Tunggu service siap, lalu periksa `docker network inspect latihan-1_default`.
+6. Muat ulang halaman React dan ulangi kedua tes langsung. Catat perbedaannya.
+7. Kembalikan konfigurasi web-net dan data-net, jalankan up lagi, lalu ulangi tes untuk memastikan hasil kembali seperti semula.
+
+**Target:** pada network terpisah, koneksi langsung frontend ke db dan smtp gagal, sedangkan koneksi melalui backend berhasil. Pada network default dengan keempat service tergabung, tes langsung berhasil jika target sudah siap.
+
+Tes DB hanya membuka port TCP 1433; tes ini tidak login atau menjalankan query. Tes SMTP memeriksa respons awal 220 dan tidak mengirim email. Koneksi benar-benar berasal dari container frontend, bukan browser dan bukan backend.
+
+Jika hasil gagal, baca keterangan dan kode error. Service yang belum berjalan, port belum siap, dan pemisahan network bisa sama-sama menyebabkan kegagalan. Pastikan anggota network dan kondisi service sesuai sebelum menyimpulkan hasil. Jika pemeriksa frontend sendiri belum tersedia, build ulang dan baca log frontend.
+
+Jangan memakai down -v pada percobaan ini. Kamu hanya mengganti network; data database tetap memakai volume yang sama.
+
 ## 11. Langkah 8 — Atur Kesiapan dan Urutan Startup
 
 Tambahkan healthcheck pada **db**:
@@ -238,6 +264,7 @@ Dengan Compose, pengaturan tersebut disimpan dalam satu file. Bandingkan pekerja
 - [ ] Swagger dan halaman React bisa dibuka.
 - [ ] Kunjungan bisa ditambah dan email masuk ke Mailpit.
 - [ ] Network memiliki anggota sesuai pembagian web-net dan data-net.
+- [ ] Tes langsung dari container frontend sudah dibandingkan pada network terpisah dan network default, lalu konfigurasi network terpisah dikembalikan.
 - [ ] Hostname sesuai tugas dan db berstatus healthy.
 - [ ] Depends_on menunggu database siap sebelum backend dimulai.
 - [ ] Data tetap ada setelah container dibuat ulang.

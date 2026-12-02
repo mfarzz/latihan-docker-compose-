@@ -26,5 +26,16 @@ button.secondary:hover { background: #eef3ec; }
 button:focus-visible { outline: 3px solid #73ae78; outline-offset: 3px; }
 button:disabled { opacity: .55; cursor: wait; }
 .notice { min-height: 48px; color: #435f53; line-height: 1.6; }
+.network-lab { margin: 18px 0 30px; padding-top: 30px; border-top: 1px solid #d9dfd3; }
+.network-intro, .network-note { color: #5d7069; line-height: 1.7; }
+.expectation { padding: 18px 20px; border-radius: 10px; background: #eaf0e6; margin: 22px 0; }
+.expectation p { margin-bottom: 0; line-height: 1.65; }
+.direct-check h3 { font-size: 23px; margin: 18px 0 10px; }
+.check-result { margin-top: 20px; min-height: 105px; overflow-wrap: anywhere; }
+.check-result p { font-size: 14px; }
+.check-result small { display: block; color: #647b72; line-height: 1.6; }
+.result-success { color: #247244; }
+.result-failure { color: #9a4c20; }
+.network-note { font-size: 13px; margin-top: 22px; }
 footer { margin-top: 15px; border-top: 1px solid #d9dfd3; padding-top: 22px; color: #6a7c70; font-size: 12px; }
 @media (max-width: 650px) { main { padding-top: 36px; } .cards { grid-template-columns: 1fr; } .card { padding: 22px; } .hint { min-height: 0; } }
