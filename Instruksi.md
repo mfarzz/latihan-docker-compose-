@@ -156,7 +156,7 @@ Compose menambahkan nama project di depan nama network. Karena itu, network Dock
 
 ### Bandingkan Akses Langsung dan Akses Melalui Backend
 
-Frontend menyediakan tombol **Tes langsung ke DB** dan **Tes langsung ke SMTP** pada bagian **Percobaan Network**. Pemeriksa koneksi sudah disediakan di dalam container frontend. Build ulang frontend setelah pembaruan source:
+Frontend menyediakan tombol **Tes langsung ke DB** dan **Tes langsung ke SMTP** pada section **Akses langsung ke DB** dan **Akses langsung ke SMTP**. Pemeriksa koneksi sudah disediakan di dalam container frontend. Build ulang frontend setelah pembaruan source:
 
 ```powershell
 docker compose up -d --build frontend
